@@ -1,0 +1,3 @@
+{"id": "d01", "split": "dev", "type": "EX", "question": "Tổng tài sản của VNM tại ngày 31/12/2023 là bao nhiêu?", "gold": [{"report_id": "VNM_2023_Hopnhat_Dakiemtoan", "page": 7}]}
+{"id": "d02", "split": "dev", "type": "CMP", "question": "Doanh thu thuần của Vinamilk thay đổi thế nào giữa năm 2022 và 2023?", "gold": [{"report_id": "VNM_2023_Hopnhat_Dakiemtoan", "page": 9}]}
+{"id": "d03", "split": "dev", "type": "RAT", "question": "ROE của VNM năm 2023 là bao nhiêu?", "gold": [{"report_id": "VNM_2023_Hopnhat_Dakiemtoan", "page": 9}, {"report_id": "VNM_2023_Hopnhat_Dakiemtoan", "page": 7}]}

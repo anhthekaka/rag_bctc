@@ -1,0 +1,18 @@
+# parsing
+docling
+docling-core
+# retrieval
+lancedb
+rank_bm25
+underthesea
+rapidfuzz
+sentence-transformers
+transformers
+numpy
+# llm / config
+openai
+pyyaml
+python-dotenv
+pydantic>=2
+# tests
+pytest

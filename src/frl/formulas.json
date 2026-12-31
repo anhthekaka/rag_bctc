@@ -1,0 +1,125 @@
+{
+  "CURRENT_RATIO": {
+    "name": "Hệ số thanh toán hiện hành",
+    "formula": "TSNH_t / NNH_t",
+    "unit": "lần",
+    "require_same_unit": true,
+    "required_vars": [
+      {"var": "TSNH_t", "label": "Tài sản ngắn hạn", "code": "100", "report": "B01-DN", "period": "t"},
+      {"var": "NNH_t", "label": "Nợ ngắn hạn", "code": "310", "report": "B01-DN", "period": "t"}
+    ]
+  },
+  "QUICK_RATIO": {
+    "name": "Hệ số thanh toán nhanh",
+    "formula": "(TSNH_t - HTK_t) / NNH_t",
+    "unit": "lần",
+    "require_same_unit": true,
+    "required_vars": [
+      {"var": "TSNH_t", "label": "Tài sản ngắn hạn", "code": "100", "report": "B01-DN", "period": "t"},
+      {"var": "HTK_t", "label": "Hàng tồn kho", "code": "140", "report": "B01-DN", "period": "t"},
+      {"var": "NNH_t", "label": "Nợ ngắn hạn", "code": "310", "report": "B01-DN", "period": "t"}
+    ]
+  },
+  "DEBT_RATIO": {
+    "name": "Tỷ số nợ trên tổng tài sản",
+    "formula": "(NPT_t / TTS_t) * 100",
+    "unit": "%",
+    "require_same_unit": true,
+    "required_vars": [
+      {"var": "NPT_t", "label": "Nợ phải trả", "code": "300", "report": "B01-DN", "period": "t"},
+      {"var": "TTS_t", "label": "Tổng cộng tài sản", "code": "270", "report": "B01-DN", "period": "t"}
+    ]
+  },
+  "DEBT_TO_EQUITY": {
+    "name": "Tỷ số nợ trên vốn chủ sở hữu",
+    "formula": "NPT_t / VCSH_t",
+    "unit": "lần",
+    "require_same_unit": true,
+    "required_vars": [
+      {"var": "NPT_t", "label": "Nợ phải trả", "code": "300", "report": "B01-DN", "period": "t"},
+      {"var": "VCSH_t", "label": "Vốn chủ sở hữu", "code": "400", "report": "B01-DN", "period": "t"}
+    ]
+  },
+  "GROSS_MARGIN": {
+    "name": "Biên lợi nhuận gộp",
+    "formula": "(LNG_t / DTT_t) * 100",
+    "unit": "%",
+    "require_same_unit": true,
+    "required_vars": [
+      {"var": "LNG_t", "label": "Lợi nhuận gộp", "code": "20", "report": "B02-DN", "period": "t"},
+      {"var": "DTT_t", "label": "Doanh thu thuần", "code": "10", "report": "B02-DN", "period": "t"}
+    ]
+  },
+  "ROS": {
+    "name": "Tỷ suất lợi nhuận sau thuế trên doanh thu thuần",
+    "formula": "(LNST_t / DTT_t) * 100",
+    "unit": "%",
+    "require_same_unit": true,
+    "required_vars": [
+      {"var": "LNST_t", "label": "Lợi nhuận sau thuế TNDN", "code": "60", "report": "B02-DN", "period": "t"},
+      {"var": "DTT_t", "label": "Doanh thu thuần", "code": "10", "report": "B02-DN", "period": "t"}
+    ]
+  },
+  "ROA": {
+    "name": "Tỷ suất sinh lời trên tổng tài sản bình quân",
+    "formula": "(LNST_t / ((TTS_t + TTS_t_1) / 2)) * 100",
+    "unit": "%",
+    "require_same_unit": true,
+    "required_vars": [
+      {"var": "LNST_t", "label": "Lợi nhuận sau thuế TNDN", "code": "60", "report": "B02-DN", "period": "t"},
+      {"var": "TTS_t", "label": "Tổng cộng tài sản", "code": "270", "report": "B01-DN", "period": "t"},
+      {"var": "TTS_t_1", "label": "Tổng cộng tài sản", "code": "270", "report": "B01-DN", "period": "t-1"}
+    ]
+  },
+  "ROE": {
+    "name": "Tỷ suất sinh lời trên vốn chủ sở hữu bình quân",
+    "formula": "(LNST_t / ((VCSH_t + VCSH_t_1) / 2)) * 100",
+    "unit": "%",
+    "require_same_unit": true,
+    "required_vars": [
+      {"var": "LNST_t", "label": "Lợi nhuận sau thuế TNDN", "code": "60", "report": "B02-DN", "period": "t"},
+      {"var": "VCSH_t", "label": "Vốn chủ sở hữu", "code": "400", "report": "B01-DN", "period": "t"},
+      {"var": "VCSH_t_1", "label": "Vốn chủ sở hữu", "code": "400", "report": "B01-DN", "period": "t-1"}
+    ]
+  },
+  "REV_GROWTH_YOY": {
+    "name": "Tốc độ tăng trưởng doanh thu thuần (YoY)",
+    "formula": "((DTT_t - DTT_t_1) / abs(DTT_t_1)) * 100",
+    "unit": "%",
+    "require_same_unit": true,
+    "required_vars": [
+      {"var": "DTT_t", "label": "Doanh thu thuần", "code": "10", "report": "B02-DN", "period": "t"},
+      {"var": "DTT_t_1", "label": "Doanh thu thuần", "code": "10", "report": "B02-DN", "period": "t-1"}
+    ]
+  },
+  "NP_GROWTH_YOY": {
+    "name": "Tốc độ tăng trưởng lợi nhuận sau thuế (YoY)",
+    "formula": "((LNST_t - LNST_t_1) / abs(LNST_t_1)) * 100",
+    "unit": "%",
+    "require_same_unit": true,
+    "required_vars": [
+      {"var": "LNST_t", "label": "Lợi nhuận sau thuế TNDN", "code": "60", "report": "B02-DN", "period": "t"},
+      {"var": "LNST_t_1", "label": "Lợi nhuận sau thuế TNDN", "code": "60", "report": "B02-DN", "period": "t-1"}
+    ]
+  },
+  "CFO_TO_NP": {
+    "name": "Tỷ lệ dòng tiền HĐKD trên lợi nhuận sau thuế",
+    "formula": "CFO_t / LNST_t",
+    "unit": "lần",
+    "require_same_unit": true,
+    "required_vars": [
+      {"var": "CFO_t", "label": "Lưu chuyển tiền thuần từ hoạt động kinh doanh", "code": "20", "report": "B03-DN", "period": "t"},
+      {"var": "LNST_t", "label": "Lợi nhuận sau thuế TNDN", "code": "60", "report": "B02-DN", "period": "t"}
+    ]
+  },
+  "ABS_CHANGE": {
+    "name": "Chênh lệch tuyệt đối giữa hai kỳ",
+    "formula": "VAL_t - VAL_t_1",
+    "unit": "same_as_input",
+    "require_same_unit": true,
+    "required_vars": [
+      {"var": "VAL_t", "label": "Chỉ tiêu kỳ t", "code": null, "report": null, "period": "t"},
+      {"var": "VAL_t_1", "label": "Chỉ tiêu kỳ t-1", "code": null, "report": null, "period": "t-1"}
+    ]
+  }
+}

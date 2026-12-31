@@ -1,0 +1,42 @@
+# Shared configuration. Paths are relative to this file.
+paths:
+  raw: data/raw
+  manifest: data/manifest/manifest.jsonl
+  companies: data/manifest/companies.csv     # ticker,company_name,aliases (aliases separated by "|")
+  docling_json: data/interim/docling_json    # frozen parse: one Docling JSON per report
+  markdown: data/interim/markdown            # same parse as Markdown with <!--PAGE:n--> markers
+  metadata: data/interim/metadata            # reviewed metadata (overrides LLM output)
+  index: data/index                          # LanceDB tables chunks_fixed / chunks_section / chunks_table
+  cache: data/interim/cache                  # LLM answers + embeddings. Safe to delete.
+  results: results
+
+parse:
+  ocr: false                 # true for image-only PDFs (all 100 reports are scans)
+  ocr_languages: [vi, en]
+  ocr_full_page: false       # true = ignore a bad existing text layer and OCR the whole page
+  table_cell_matching: false # Docling table option tried on the XPH test file
+
+embedding:
+  model: BAAI/bge-m3
+  batch_size: 8
+  max_seq_length: 1024
+
+chunk_tokens: 512            # placeholders: check before freezing
+overlap_tokens: 64           # fixed chunker only
+context_tokens: 3000         # same evidence budget for every run
+candidates: 50
+rrf_k: 60
+table_context_header: false  # true: table chunks start with "[TICKER | năm Y | trang P]" (as in the plan)
+
+llm:
+  model: ""                  # REQUIRED, e.g. gpt-4.1-mini
+  base_url: null             # e.g. https://generativelanguage.googleapis.com/v1beta/openai/ for Gemini (verify)
+  api_key_env: OPENAI_API_KEY
+  temperature: 0
+  retries: 3
+  parser_fallback: true      # LLM fills missing ticker/year when the rules find none
+
+# Fill in from `python run.py grid` on the DEV split only, then freeze before touching test.
+winners:
+  chunker: table
+  retriever: hybrid
