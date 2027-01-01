@@ -162,6 +162,5 @@ python -m pytest tests
 * **Dữ liệu đầu vào PDF scan:** Khi pilot phát hiện toàn bộ file BCTC đầu vào trên Vietstock đều là **bản scan** (không có text-layer như giả định ban đầu). Các công cụ Tesseract cũ hiện tạm lưu ngoài nhánh checkpoint này; nhóm đang xin ý kiến giảng viên hướng dẫn về hướng xử lý OCR phù hợp.
 * **Kiểm thử end-to-end:** Chưa chạy thực tế với **Docling**, **`bge-m3`** và **API LLM** (cần thực hiện trên môi trường tải được model và có API key).
 * **Benchmark:** Đang chờ giảng viên góp ý về tính khả thi và hợp lý của 12 chỉ tiêu cùng phương án xây dựng bộ câu hỏi benchmark (theo hướng CFQA: sinh ứng viên 5 nhóm nhiệm vụ, chọn lọc và kiểm tra chéo có bằng chứng gốc).
-#   r a g _ b c t c 
  
  
